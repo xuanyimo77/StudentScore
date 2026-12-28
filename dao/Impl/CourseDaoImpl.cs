@@ -1,4 +1,4 @@
-using StudentScoreSystem.pojo;
+﻿using StudentScoreSystem.pojo;
 using StudentScoreSystem.utill;
 using System;
 using System.Collections.Generic;
@@ -13,7 +13,7 @@ namespace StudentScoreSystem.dao.Impl
     {
         static List<Course> courses = new List<Course>();
 
-        public List<Course> GetCourses()
+        public  List<Course> GetCourses()
         {
             courses.Clear();
 
@@ -22,11 +22,6 @@ namespace StudentScoreSystem.dao.Impl
             {
                 while ((line = sr.ReadLine()) != null)
                 {
-                    if (string.IsNullOrWhiteSpace(line))
-                    {
-                        continue;
-                    }
-
                     string[] s = line.Split("\t");
                     bool isRequired = s[2] == "必修";
                     Course course = new Course(s[0], s[1],isRequired);
@@ -36,7 +31,7 @@ namespace StudentScoreSystem.dao.Impl
             }
         }
 
-        public string AddCourses(List<Course> students)
+        public  string AddCourses(List<Course> students)
         {
             using (StreamWriter sw = new StreamWriter(FinalConfig.coursePath, false, new UTF8Encoding()))
             {
@@ -63,6 +58,7 @@ namespace StudentScoreSystem.dao.Impl
                     course.IsRequired = p=="必修"; break;
                 default:
                     throw new ArgumentException($"不支持的字段：{option}", nameof(option));
+
             }
             AddCourses(courses);
             return true;

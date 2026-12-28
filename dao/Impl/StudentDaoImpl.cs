@@ -1,4 +1,4 @@
-using StudentScoreSystem.pojo;
+﻿using StudentScoreSystem.pojo;
 using StudentScoreSystem.utill;
 using System;
 using System.Collections.Generic;
@@ -11,9 +11,9 @@ namespace StudentScoreSystem.dao.Impl
 {
     internal class StudentDaoImpl : IStudentDao
     {
-        List<Student> students = new List<Student>();
+         List<Student> students = new List<Student>();
 
-        public List<Student> GetStudents() {
+        public  List<Student> GetStudents() {
             // 关键：每次读文件前清空，否则第二次调用会把文件内容重复追加一遍
             students.Clear();
 
@@ -34,7 +34,7 @@ namespace StudentScoreSystem.dao.Impl
             }
         }
 
-        public string AddStudents(List<Student> students) {
+        public  string AddStudents(List<Student> students) {
             using (StreamWriter sw=new StreamWriter(FinalConfig.studentPath,false,new UTF8Encoding())) {
                 foreach (var item in students)
                 {
@@ -42,19 +42,17 @@ namespace StudentScoreSystem.dao.Impl
                 }
                 sw.Flush();
             }
-            return "添加成功";
+                return "添加成功";
         }
-
         public string AddStudent(Student student)
-        {
-            using (StreamWriter sw = new StreamWriter(FinalConfig.studentPath, true, new UTF8Encoding()))
             {
+			using (StreamWriter sw = new StreamWriter(FinalConfig.studentPath, true, new UTF8Encoding()))
+			{
                 sw.WriteLine(student);
-                sw.Flush();
-            }
-            return "添加成功";
-        }
-
+				sw.Flush();
+			}
+			return "添加成功";
+		}
         public bool UpdateStudent(string id,string xh,object parm)
         {
             List<Student> lists = GetStudents();
@@ -62,7 +60,7 @@ namespace StudentScoreSystem.dao.Impl
             if (!existsId) {
                 return false;
             }
-            var stu = lists.FirstOrDefault(s => s.Id == id);
+			var stu = lists.FirstOrDefault(s => s.Id == id);
             string p=Convert.ToString(parm);
             switch (xh) {
                 case "id":
@@ -72,40 +70,41 @@ namespace StudentScoreSystem.dao.Impl
                     }
                     break;
                 case "name":
-                    if (stu != null)
-                    {
-                        stu.Name = p;
-                    }
-                    break;
-                case "gender":
-                    if (stu != null)
-                    {
-                        stu.Gender =p=="男";
-                    }
-                    break;
-                case "age":
-                    if (stu != null)
-                    {
-                        stu.Age = Convert.ToInt32(p);
-                    }
-                    break;
-                case "className":
-                    if (stu != null)
-                    {
-                        stu.ClassName = p;
-                    }
-                    break;
-                case "enrollYear":
-                    if (stu != null)
-                    {
-                        stu.EnrollYear = Convert.ToInt32(p);
-                    }
-                    break;
+					if (stu != null)
+					{
+						stu.Name = p;
+					}
+					break;
+				case "gender":
+					if (stu != null)
+					{
+						stu.Gender =p=="男";
+					}
+					break;
+				case "age":
+					if (stu != null)
+					{
+						stu.Age = Convert.ToInt32(p);
+					}
+					break;
+				case "className":
+					if (stu != null)
+					{
+						stu.ClassName = p;
+					}
+					break;
+                    case "enrollYear":
+                        if (stu != null)
+                        {
+                            stu.EnrollYear = Convert.ToInt32(p);
+                        }
+                        break;
                 default:
                     throw new ArgumentException($"不支持的字段：{xh}", nameof(xh));
             }
             AddStudents(lists);
             return true;
+
         }
 
         // 按学号删除学生：读全量 → 移除 → 整份写回

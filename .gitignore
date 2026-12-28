@@ -361,3 +361,5 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# 本项目的备份快照（修改/删除功能生成）
+data/*.bak

@@ -1,4 +1,4 @@
-using StudentScoreSystem.pojo;
+﻿using StudentScoreSystem.pojo;
 using StudentScoreSystem.service;
 using StudentScoreSystem.service.Impl;
 using StudentScoreSystem.utill;

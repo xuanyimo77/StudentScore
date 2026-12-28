@@ -1,3 +1,4 @@
+﻿using Microsoft.VisualBasic.FileIO;
 using StudentScoreSystem.pojo;
 using StudentScoreSystem.utill;
 using System;
@@ -13,7 +14,7 @@ namespace StudentScoreSystem.dao
 {
     internal class ScoreDaoImpl:IScoreDao
     {
-        List<Score> scores = new List<Score>();
+         List<Score> scores = new List<Score>();
 
         public List<Score> GetScores()
         {
@@ -30,7 +31,7 @@ namespace StudentScoreSystem.dao
                     }
 
                     string[] s = line.Split("\t");
-                    bool cj=Double.TryParse(s[2],out double value);
+                    bool cj=Double.TryParse(s[2],out double value);;
                     if (DateTime.TryParseExact(s[3], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime dt) && cj)
                     {
                         Score score = new Score(s[0], s[1], value, dt);
@@ -39,6 +40,7 @@ namespace StudentScoreSystem.dao
                     else {
                         Console.WriteLine("格式不匹配！");
                     }
+                    
                 }
                 return scores;
             }
@@ -79,6 +81,7 @@ namespace StudentScoreSystem.dao
 
         public String AddScores(List<Score> scores)
         {
+
             using (StreamWriter sw = new StreamWriter(FinalConfig.scorePath, false, new UTF8Encoding()))
             {
                 var s=scores.Distinct().ToList();
@@ -90,6 +93,8 @@ namespace StudentScoreSystem.dao
             }
             return "添加成功";
         }
+
+
 
         public bool UpdateScore(string studentId, string courseCode, string option, object parm)
         {
@@ -140,6 +145,7 @@ namespace StudentScoreSystem.dao
 
             AddScores(scores);
             return hits.Count;
+
         }
 
         public int ReassignCourseCode(string oldCourseCode, string newCourseCode)
@@ -166,3 +172,4 @@ namespace StudentScoreSystem.dao
         }
     }
 }
+

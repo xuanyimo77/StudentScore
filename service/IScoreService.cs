@@ -1,4 +1,4 @@
-using StudentScoreSystem.pojo;
+﻿using StudentScoreSystem.pojo;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,5 +22,7 @@ namespace StudentScoreSystem.service
         bool UpdateScore(string studentId, string courseCode, string option, object parm);
         int ReassignStudentId(string oldStudentId, string newStudentId);
         int ReassignCourseCode(string oldCourseCode, string newCourseCode);
+
+
     }
 }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 
 namespace StudentScoreSystem.utill
@@ -19,7 +19,7 @@ namespace StudentScoreSystem.utill
                 return false;
             }
 
-            // 目标已存在且带只读属性时，File.Copy 会直接抛“拒绝访问”
+            // 目标已存在且带只读属性时，File.Copy 会直接抛"拒绝访问"
             ClearReadOnly(bakPath);
 
             // File.Copy 会连源文件的属性一起复制过来，

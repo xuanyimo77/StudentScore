@@ -1,9 +1,11 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace StudentScoreSystem.pojo
 {
@@ -57,7 +59,7 @@ namespace StudentScoreSystem.pojo
         }
         public override string ToString()
         {
-
+            
             return StudentId + "\t" + CourseCode + "\t" + Value+"\t"+ ExamDate.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture);
         }
 
