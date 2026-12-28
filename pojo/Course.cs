@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 
 namespace StudentScoreSystem.pojo
 {
-    internal class Course
+    public class Course
     {
-        private String _id;
-        private String _name;
-        private bool _isRequired;
+        private String _id;  //课程id
+        private String _name;  //课程名
+        private bool _isRequired; //必修/选修
         public string Id { get { return _id; }set {
                 if (String.IsNullOrWhiteSpace(value)) {
                     throw new ArgumentException("课程号不能为空");
@@ -22,14 +22,16 @@ namespace StudentScoreSystem.pojo
             get { return _name; }
             set
             {
-                if (string.IsNullOrWhiteSpace(value) && value.Length <= 20)
+                if (string.IsNullOrWhiteSpace(value) || value.Length > 20)
                 {
-                    throw new ArgumentException("姓名输入不合法！");
+                    throw new ArgumentException("课程名输入不合法！");
                 }
                 _name = value;
             }
         }
         public bool IsRequired { get { return _isRequired; } set { _isRequired = value; } }
+        // 给界面显示用：bool 直接绑表格会显示 True/False
+        public string RequiredText { get { return _isRequired ? "必修" : "选修"; } }
         public Course() { }
 
         public Course(string id, string name, bool required)

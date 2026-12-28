@@ -11,5 +11,9 @@ namespace StudentScoreSystem.utill
         public static readonly String studentPath = Path.Combine("D:\\Desktop\\yyx\\WPFTest\\StudentScoreSystem\\data","students.txt");
         public static readonly String coursePath = Path.Combine("D:\\Desktop\\yyx\\WPFTest\\StudentScoreSystem\\data", "courses.txt");
         public static readonly String scorePath = Path.Combine("D:\\Desktop\\yyx\\WPFTest\\StudentScoreSystem\\data", "scores.txt");
+        public static readonly String studentBakPath = Path.Combine("D:\\Desktop\\yyx\\WPFTest\\StudentScoreSystem\\data","students.txt.bak");
+        public static readonly String courseBakPath = Path.Combine("D:\\Desktop\\yyx\\WPFTest\\StudentScoreSystem\\data", "courses.txt.bak");
+        public static readonly String scoreBakPath = Path.Combine("D:\\Desktop\\yyx\\WPFTest\\StudentScoreSystem\\data", "scores.txt.bak");
+        
     }
 }
