@@ -172,20 +172,11 @@ namespace StudentScoreSystem
             switch (option)
             {
                 case "1":
+                    // 排序规则、人数统计、打印都在 CourseView.ShowCourse 里完成
                     CourseView.ShowCourse();
-                    string sortOption = Console.ReadLine();
-                    List<Course> courses = courseService.GetCourses();
-                    List<Course> lists = StudentSort.StudentSort1(sortOption, courses);
-
-                    if (lists == null)
-                    {
-                        Console.WriteLine("排序规则无效，请输入 1-3");
-                        break;
-                    }
-                    lists.ForEach(s => Console.WriteLine(s));
                     break;
                 case "2":
-                    Console.WriteLine("【添加课程】暂未实现");
+                    CourseView.ShowCourseAdd();
                     break;
                 case "3":
                     Console.WriteLine("【修改课程】暂未实现");
